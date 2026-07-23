@@ -2,3 +2,15 @@
     background-color: black;
     color: white;
 }
+
+#library {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 50px
+}
+
+.book-card {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
