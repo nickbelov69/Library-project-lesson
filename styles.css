@@ -1,16 +1,399 @@
 * {
-    background-color: black;
-    color: white;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 50px;
+    font-family: system-ui, sans-serif;
+    background:
+            radial-gradient(
+                    circle at top left,
+                    #2c3e50,
+                    transparent 40%
+            ),
+            #111827;
+    color: #f5f5f5;
+}
+
+header {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
 }
 
 #library {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    gap: 50px
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.shelf-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 30px 50px;
+}
+
+.shelf-row::after {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    height: 25px;
+    background: linear-gradient(
+            to bottom,
+            #6b4226,
+            #4a2c18
+    );
+    border-radius: 3px;
+    box-shadow:
+            0 8px 12px rgba(0, 0, 0, 0.4),
+            inset 0 2px 2px rgba(255, 255, 255, 0.08);
+}
+
+#library::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 10px;
+    box-shadow:
+            inset 0 0 30px rgba(0, 0, 0, 0.3);
 }
 
 .book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    min-height: 320px;
+    padding: 35px 30px 25px 45px;
+    border-radius: 4px 10px 10px 4px;
+    color: #f5f5f5;
+    overflow: hidden;
+    box-shadow:
+            4px 6px 12px rgba(0, 0, 0, 0.25),
+            inset 4px 0 0 rgba(255, 255, 255, 0.08);
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+            8px 14px 25px rgba(0, 0, 0, 0.4),
+            inset 4px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+
+.book-title {
+    margin: 15px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow:
+            1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+
+.book-author {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.book-author::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 1px;
+    margin: 18px auto;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+
+.book-pages {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+
+.book-status {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+.book-button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+}
+
+.book-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.remove-button:hover {
+    background: rgba(180, 40, 40, 0.5);
+}
+
+.read-button:hover {
+    background: rgba(40, 150, 90, 0.4);
+}
+
+.book-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15px;
+    width: 10px;
+    height: 100%;
+    background: linear-gradient(
+
+            to right,
+
+            color-mix(in srgb, var(--book-color), black 35%),
+
+            var(--book-color),
+
+            color-mix(in srgb, var(--book-color), black 35%)
+
+    );
+}
+.book-card .book-content {
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
     padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
+
+
+
+}
+
+.book-status {
+
+    display: inline-block;
+
+    align-self: center;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(5px);
+
+}
+
+.book-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -25px;
+    bottom: -35px;
+    width: calc(100% + 50px);
+    height: 25px;
+    border-radius: 3px;
+    background: linear-gradient(
+            to bottom,
+            #6b4226,
+            #3f2615
+    );
+    box-shadow:
+            0 8px 12px rgba(0, 0, 0, 0.4),
+            inset 0 2px 2px rgba(255, 255, 255, 0.1);
+}
+
+#add-book {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #111827;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+            transform 0.2s,
+            box-shadow 0.2s;
+}
+
+#add-book:hover {
+    transform: translateY(-2px);
+    box-shadow:
+            0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+dialog {
+    width: min(90%, 450px);
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: #1f2937;
+    color: #f5f5f5;
+    box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.5);
+    margin: auto;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            overlay 0.25s allow-discrete,
+            display 0.25s allow-discrete;
+}
+
+dialog[open] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+@starting-style {
+    dialog[open] {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0);
+    transition:
+            background 0.25s ease,
+            backdrop-filter 0.25s ease;
+}
+
+dialog[open]::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+#add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#add-form label {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #d1d5db;
+}
+
+#add-form input[type="text"] {
+    width: 100%;
+    -webkit-appearance:  none;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    outline: none;
+    background: #111827;
+    color: #f5f5f5;
+    font-size: 1rem;
+    transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
+}
+#add-form input[type="number"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    outline: none;
+    background: #111827;
+    color: #f5f5f5;
+    font-size: 1rem;
+    -moz-appearance: textfield;
+}
+
+#add-form input[type="number"]::-webkit-inner-spin-button,
+
+#add-form input[type="number"]::-webkit-outer-spin-button {
+
+    -webkit-appearance: none;
+
+    margin: 0;
+
+}
+
+#add-form input[type="text"]:focus,
+#add-form input[type="number"]:focus {
+    border-color: #8b9dc3;
+    box-shadow:
+            0 0 0 3px rgba(139, 157, 195, 0.2);
+}
+
+#add-form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #4ee44e;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+            transform 0.2s,
+            opacity 0.2s;
+}
+
+.form-actions button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+#add-book-submit {
+    background: #4ee44e;
+    color: #111827;
+}
+
+#cancel {
+    background: #374151;
+    color: #f5f5f5;
 }
