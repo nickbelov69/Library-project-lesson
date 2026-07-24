@@ -1,5 +1,3 @@
-const library = []
-
 const bookColors = [
     "#8B4513",
     "#6B4E71",
@@ -9,6 +7,8 @@ const bookColors = [
     "#4A5568"
 ]
 
+const library = []
+
 const dialog = document.getElementById("add-book-dialog")
 const addBookButton = document.getElementById("add-book")
 const cancelDialog = document.getElementById("cancel")
@@ -17,9 +17,75 @@ const readStatus = document.getElementById("readStatus")
 const libraryElement = document.querySelector("#library")
 
 
+function Book(title, author, pages, read, color) {
+    if (!new.target) {
+        throw Error("You must use the 'new' operator to call the constructor")
+    }
+
+    this.title = title
+    this.author = author
+    this.pages = pages
+    this.read = read
+    this.id = crypto.randomUUID()
+    this.color = color || bookColors[Math.floor(Math.random() * bookColors.length)]
+}
+
+
+Book.prototype.toggleRead = function () {
+    this.read = !this.read
+}
+
+
+function saveLibrary() {
+    localStorage.setItem("library", JSON.stringify(library))
+}
+
+
+function loadLibrary() {
+    const savedLibrary = JSON.parse(localStorage.getItem("library"))
+
+    if (savedLibrary) {
+        savedLibrary.forEach(book => {
+            const restoredBook = new Book(
+                book.title,
+                book.author,
+                book.pages,
+                book.read,
+                book.color
+            )
+
+            restoredBook.id = book.id
+
+            library.push(restoredBook)
+        })
+
+        return
+    }
+
+    addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 310, true)
+    addBookToLibrary("1984", "George Orwell", 328, false)
+    addBookToLibrary("Dune", "Frank Herbert", 412, true)
+}
+
+
+function addBookToLibrary(title, author, pages, read) {
+    const anotherBook = new Book(
+        title,
+        author,
+        pages,
+        read
+    )
+
+    library.push(anotherBook)
+
+    saveLibrary()
+}
+
+
 addBookButton.addEventListener("click", () => {
     dialog.showModal()
 })
+
 
 cancelDialog.addEventListener("click", () => {
     dialog.close()
@@ -36,7 +102,12 @@ form.addEventListener("submit", (event) => {
     const pages = Number(formData.get("pages"))
     const read = readStatus.checked
 
-    addBookToLibrary(title, author, pages, read)
+    addBookToLibrary(
+        title,
+        author,
+        pages,
+        read
+    )
 
     displayLibrary()
 
@@ -45,45 +116,12 @@ form.addEventListener("submit", (event) => {
 })
 
 
-function Book(title, author, pages, read) {
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor")
-    }
-
-    this.title = title
-    this.author = author
-    this.pages = pages
-    this.read = read
-    this.id = crypto.randomUUID()
-    this.color = bookColors[Math.floor(Math.random() * bookColors.length)]
-}
-
-Book.prototype.toggleRead = function () {
-    this.read = !this.read
-}
-
-
-function addBookToLibrary(title, author, pages, read) {
-    const anotherBook = new Book(title, author, pages, read)
-    library.push(anotherBook)
-}
-
-
-
-addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 310, true)
-addBookToLibrary("1984", "George Orwell", 328, false)
-addBookToLibrary("Dune", "Frank Herbert", 412, true)
-addBookToLibrary("Harry Potter", "J.K. Rowling", 309, false)
-addBookToLibrary("The Witcher", "Andrzej Sapkowski", 320, true)
-
-
 function displayLibrary() {
     libraryElement.innerHTML = ""
 
     let shelfRow
 
     library.forEach((book, index) => {
-
 
         if (index % 4 === 0) {
             shelfRow = document.createElement("div")
@@ -98,7 +136,7 @@ function displayLibrary() {
         bookCard.dataset.id = book.id
 
         bookCard.style.backgroundColor = book.color
-        bookCard.style.setProperty("--book-color", book.color);
+        bookCard.style.setProperty("--book-color", book.color)
 
 
         const title = document.createElement("h2")
@@ -124,8 +162,13 @@ function displayLibrary() {
 
 
         const removeButton = document.createElement("button")
-        removeButton.classList.add("book-button", "remove-button")
+        removeButton.classList.add(
+            "book-button",
+            "remove-button"
+        )
+
         removeButton.textContent = "Remove book"
+
 
         removeButton.addEventListener("click", () => {
 
@@ -135,15 +178,21 @@ function displayLibrary() {
 
             library.splice(index, 1)
 
+            saveLibrary()
             displayLibrary()
         })
 
 
         const toggleReadButton = document.createElement("button")
-        toggleReadButton.classList.add("book-button", "read-button")
+        toggleReadButton.classList.add(
+            "book-button",
+            "read-button"
+        )
+
         toggleReadButton.textContent = book.read
             ? "Mark as unread"
             : "I've read it"
+
 
         toggleReadButton.addEventListener("click", () => {
 
@@ -153,6 +202,7 @@ function displayLibrary() {
 
             library[index].toggleRead()
 
+            saveLibrary()
             displayLibrary()
         })
 
@@ -171,4 +221,5 @@ function displayLibrary() {
 }
 
 
+loadLibrary()
 displayLibrary()
