@@ -19,7 +19,9 @@ const libraryElement = document.querySelector("#library")
 
 function Book(title, author, pages, read, color) {
     if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor")
+        throw Error(
+            "You must use the 'new' operator to call the constructor"
+        )
     }
 
     this.title = title
@@ -27,7 +29,13 @@ function Book(title, author, pages, read, color) {
     this.pages = pages
     this.read = read
     this.id = crypto.randomUUID()
-    this.color = color || bookColors[Math.floor(Math.random() * bookColors.length)]
+    this.color =
+        color ||
+        bookColors[
+            Math.floor(
+                Math.random() * bookColors.length
+            )
+            ]
 }
 
 
@@ -37,189 +45,450 @@ Book.prototype.toggleRead = function () {
 
 
 function saveLibrary() {
-    localStorage.setItem("library", JSON.stringify(library))
+    localStorage.setItem(
+        "library",
+        JSON.stringify(library)
+    )
 }
 
 
 function loadLibrary() {
-    const savedLibrary = JSON.parse(localStorage.getItem("library"))
+
+    const savedLibrary =
+        JSON.parse(
+            localStorage.getItem("library")
+        )
+
 
     if (savedLibrary) {
+
         savedLibrary.forEach(book => {
-            const restoredBook = new Book(
-                book.title,
-                book.author,
-                book.pages,
-                book.read,
-                book.color
-            )
+
+            const restoredBook =
+                new Book(
+                    book.title,
+                    book.author,
+                    book.pages,
+                    book.read,
+                    book.color
+                )
 
             restoredBook.id = book.id
 
-            library.push(restoredBook)
+            library.push(
+                restoredBook
+            )
         })
 
         return
     }
 
-    addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 310, true)
-    addBookToLibrary("1984", "George Orwell", 328, false)
-    addBookToLibrary("Dune", "Frank Herbert", 412, true)
+
+    addBookToLibrary(
+        "The Hobbit",
+        "J.R.R. Tolkien",
+        310,
+        true
+    )
+
+    addBookToLibrary(
+        "1984",
+        "George Orwell",
+        328,
+        false
+    )
+
+    addBookToLibrary(
+        "Dune",
+        "Frank Herbert",
+        412,
+        true
+    )
 }
 
 
-function addBookToLibrary(title, author, pages, read) {
-    const anotherBook = new Book(
-        title,
-        author,
-        pages,
-        read
-    )
+function addBookToLibrary(
+    title,
+    author,
+    pages,
+    read
+) {
 
-    library.push(anotherBook)
+    const anotherBook =
+        new Book(
+            title,
+            author,
+            pages,
+            read
+        )
+
+    library.push(
+        anotherBook
+    )
 
     saveLibrary()
 }
 
 
-addBookButton.addEventListener("click", () => {
-    dialog.showModal()
-})
+addBookButton.addEventListener(
+    "click",
+    () => {
+        dialog.showModal()
+    }
+)
 
 
-cancelDialog.addEventListener("click", () => {
-    dialog.close()
-})
+cancelDialog.addEventListener(
+    "click",
+    () => {
+        dialog.close()
+    }
+)
 
 
-form.addEventListener("submit", (event) => {
-    event.preventDefault()
+form.addEventListener(
+    "submit",
+    event => {
 
-    const formData = new FormData(form)
+        event.preventDefault()
 
-    const title = formData.get("title")
-    const author = formData.get("author")
-    const pages = Number(formData.get("pages"))
-    const read = readStatus.checked
+        const formData =
+            new FormData(form)
 
-    addBookToLibrary(
-        title,
-        author,
-        pages,
-        read
-    )
+        const title =
+            formData.get("title")
 
-    displayLibrary()
+        const author =
+            formData.get("author")
 
-    form.reset()
-    dialog.close()
-})
+        const pages =
+            Number(
+                formData.get("pages")
+            )
+
+        const read =
+            readStatus.checked
+
+
+        addBookToLibrary(
+            title,
+            author,
+            pages,
+            read
+        )
+
+
+        displayLibrary()
+
+        form.reset()
+
+        dialog.close()
+    }
+)
 
 
 function displayLibrary() {
+
     libraryElement.innerHTML = ""
 
     let shelfRow
 
-    library.forEach((book, index) => {
 
-        if (index % 4 === 0) {
-            shelfRow = document.createElement("div")
-            shelfRow.classList.add("shelf-row")
+    library.forEach(
+        (book, index) => {
 
-            libraryElement.appendChild(shelfRow)
+
+            // =================================
+            // НОВАЯ ПОЛКА
+            // =================================
+
+            if (index % 4 === 0) {
+
+                shelfRow =
+                    document.createElement(
+                        "div"
+                    )
+
+                shelfRow.classList.add(
+                    "shelf-row"
+                )
+
+                libraryElement.appendChild(
+                    shelfRow
+                )
+            }
+
+
+            // =================================
+            // ОСНОВНОЙ КОНТЕЙНЕР КНИГИ
+            // =================================
+
+            const bookCard =
+                document.createElement(
+                    "div"
+                )
+
+            bookCard.classList.add(
+                "book-card"
+            )
+
+            bookCard.dataset.id =
+                book.id
+
+            bookCard.style.setProperty(
+                "--book-color",
+                book.color
+            )
+
+
+            // =================================
+            // КОРЕШОК
+            // =================================
+
+            const bookSpine =
+                document.createElement(
+                    "div"
+                )
+
+            bookSpine.classList.add(
+                "book-spine"
+            )
+
+
+            // =================================
+            // ОБЛОЖКА
+            // =================================
+
+            const bookCover =
+                document.createElement(
+                    "div"
+                )
+
+            bookCover.classList.add(
+                "book-cover"
+            )
+
+
+            // =================================
+            // НАЗВАНИЕ
+            // =================================
+
+            const title =
+                document.createElement(
+                    "h2"
+                )
+
+            title.classList.add(
+                "book-title"
+            )
+
+            title.textContent =
+                book.title
+
+
+            // =================================
+            // АВТОР
+            // =================================
+
+            const author =
+                document.createElement(
+                    "h2"
+                )
+
+            author.classList.add(
+                "book-author"
+            )
+
+            author.textContent =
+                `Author: ${book.author}`
+
+
+            // =================================
+            // СТРАНИЦЫ
+            // =================================
+
+            const pages =
+                document.createElement(
+                    "p"
+                )
+
+            pages.classList.add(
+                "book-pages"
+            )
+
+            pages.textContent =
+                `${book.pages} pages`
+
+
+            // =================================
+            // СТАТУС
+            // =================================
+
+            const status =
+                document.createElement(
+                    "p"
+                )
+
+            status.classList.add(
+                "book-status"
+            )
+
+            status.textContent =
+                book.read
+                    ? "Already read"
+                    : "Not read"
+
+
+            // =================================
+            // КОНТЕЙНЕР КНОПОК
+            // =================================
+
+            const bookActions =
+                document.createElement(
+                    "div"
+                )
+
+            bookActions.classList.add(
+                "book-actions"
+            )
+
+
+            // =================================
+            // REMOVE BUTTON
+            // =================================
+
+            const removeButton =
+                document.createElement(
+                    "button"
+                )
+
+            removeButton.classList.add(
+                "book-button",
+                "remove-button"
+            )
+
+            removeButton.textContent =
+                "Remove book"
+
+
+            removeButton.addEventListener(
+                "click",
+                () => {
+
+                    const index =
+                        library.findIndex(
+                            book =>
+                                book.id ===
+                                bookCard.dataset.id
+                        )
+
+
+                    if (index !== -1) {
+
+                        library.splice(
+                            index,
+                            1
+                        )
+
+                        saveLibrary()
+
+                        displayLibrary()
+                    }
+                }
+            )
+
+
+            // =================================
+            // READ BUTTON
+            // =================================
+
+            const toggleReadButton =
+                document.createElement(
+                    "button"
+                )
+
+            toggleReadButton.classList.add(
+                "book-button",
+                "read-button"
+            )
+
+            toggleReadButton.textContent =
+                book.read
+                    ? "Mark as unread"
+                    : "I've read it"
+
+
+            toggleReadButton.addEventListener(
+                "click",
+                () => {
+
+                    const index =
+                        library.findIndex(
+                            book =>
+                                book.id ===
+                                bookCard.dataset.id
+                        )
+
+
+                    if (index !== -1) {
+
+                        library[
+                            index
+                            ].toggleRead()
+
+                        saveLibrary()
+
+                        displayLibrary()
+                    }
+                }
+            )
+
+
+            // =================================
+            // СОБИРАЕМ КОНТЕНТ ОБЛОЖКИ
+            // =================================
+
+            bookCover.append(
+                title,
+                author,
+                pages,
+                status
+            )
+
+
+            // =================================
+            // СОБИРАЕМ КНОПКИ
+            // =================================
+
+            bookActions.append(
+                removeButton,
+                toggleReadButton
+            )
+
+
+            // =================================
+            // СОБИРАЕМ КНИГУ
+            // =================================
+
+            bookCard.append(
+                bookSpine,
+                bookCover,
+                bookActions
+            )
+
+
+            // =================================
+            // ДОБАВЛЯЕМ КНИГУ НА ПОЛКУ
+            // =================================
+
+            shelfRow.appendChild(
+                bookCard
+            )
         }
-
-        const bookCard = document.createElement("div")
-        bookCard.classList.add("book-card")
-
-        bookCard.dataset.id = book.id
-
-        bookCard.style.backgroundColor = book.color
-        bookCard.style.setProperty("--book-color", book.color)
-
-
-        const title = document.createElement("h2")
-        title.classList.add("book-title")
-        title.textContent = book.title
-
-
-        const author = document.createElement("h2")
-        author.classList.add("book-author")
-        author.textContent = `Author: ${book.author}`
-
-
-        const pages = document.createElement("p")
-        pages.classList.add("book-pages")
-        pages.textContent = `${book.pages} pages`
-
-
-        const readStatus = document.createElement("p")
-        readStatus.classList.add("book-status")
-        readStatus.textContent = book.read
-            ? "Already read"
-            : "Not read"
-
-
-        const removeButton = document.createElement("button")
-        removeButton.classList.add(
-            "book-button",
-            "remove-button"
-        )
-
-        removeButton.textContent = "Remove book"
-
-
-        removeButton.addEventListener("click", () => {
-
-            const index = library.findIndex(
-                book => book.id === bookCard.dataset.id
-            )
-
-            library.splice(index, 1)
-
-            saveLibrary()
-            displayLibrary()
-        })
-
-
-        const toggleReadButton = document.createElement("button")
-        toggleReadButton.classList.add(
-            "book-button",
-            "read-button"
-        )
-
-        toggleReadButton.textContent = book.read
-            ? "Mark as unread"
-            : "I've read it"
-
-
-        toggleReadButton.addEventListener("click", () => {
-
-            const index = library.findIndex(
-                book => book.id === bookCard.dataset.id
-            )
-
-            library[index].toggleRead()
-
-            saveLibrary()
-            displayLibrary()
-        })
-
-
-        bookCard.append(
-            title,
-            author,
-            pages,
-            readStatus,
-            removeButton,
-            toggleReadButton
-        )
-
-        shelfRow.appendChild(bookCard)
-    })
+    )
 }
 
 
 loadLibrary()
+
 displayLibrary()
