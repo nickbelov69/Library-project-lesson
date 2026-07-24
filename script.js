@@ -1,14 +1,42 @@
 const library = []
 
+const dialog = document.getElementById('add-book-dialog')
+const addBookButton = document.getElementById('add-book')
+const cancelDialog = document.getElementById('cancel')
+const form =  document.getElementById('add-form')
+const readStatus = document.getElementById("readStatus")
+
+addBookButton.addEventListener('click', () => {
+    dialog.showModal()
+})
+
+cancelDialog.addEventListener('click', () => {
+   dialog.close()
+})
+
+//Добавление книги через форму
+form.addEventListener('submit', (event) => {
+    event.preventDefault()
+
+    const formData = new FormData(form)
+    const title = formData.get("title")
+    const author =  formData.get("author")
+    const pages = Number(formData.get("pages"))
+    const read =  readStatus.checked
+    addBookToLibrary(title, author, pages,read)
+    displayLibrary()
+    form.reset()
+    dialog.close()
+})
 
 function Book (title, author, pages, read) {
     if (!new.target) {
         throw Error("You must use the 'new' operator to call the constructor");
     }
-    this.title = title,
-    this.author = author,
-    this.pages = pages,
-    this.read = read,
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
     this.id = crypto.randomUUID()
 }
 
@@ -54,7 +82,7 @@ function displayLibrary () {
 
         const removeButton = document.createElement("button");
         removeButton.textContent = "Remove book";
-        removeButton.addEventListener("click", (event) => {
+        removeButton.addEventListener("click", ()=> {
           const index = library.findIndex(book => book.id === bookCard.dataset.id);
             library.splice(index, 1);
             displayLibrary()
@@ -62,7 +90,7 @@ function displayLibrary () {
         })
 
         const toggleReadButton = document.createElement("button");
-        toggleReadButton.textContent = "I've read it";
+        toggleReadButton.textContent = book.read ? "Mark as unread" : "I've read it";
         toggleReadButton.addEventListener("click", (event) => {
             const index = library.findIndex(book => book.id === bookCard.dataset.id);
             library[index].toggleRead()
