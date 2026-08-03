@@ -15,33 +15,55 @@ const cancelDialog = document.getElementById("cancel")
 const form = document.getElementById("add-form")
 const readStatus = document.getElementById("readStatus")
 const libraryElement = document.querySelector("#library")
+const resetLibraryButton = document.getElementById("reset-library")
 
 
-function Book(title, author, pages, read, color) {
-    if (!new.target) {
-        throw Error(
-            "You must use the 'new' operator to call the constructor"
-        )
+// function Book(title, author, pages, read, color) {
+//     if (!new.target) {
+//         throw Error(
+//             "You must use the 'new' operator to call the constructor"
+//         )
+//     }
+//
+//     this.title = title
+//     this.author = author
+//     this.pages = pages
+//     this.read = read
+//     this.id = crypto.randomUUID()
+//     this.color =
+//         color ||
+//         bookColors[
+//             Math.floor(
+//                 Math.random() * bookColors.length
+//             )
+//             ]
+// }
+
+class Book {
+    constructor (title, author, pages, read, color) {
+        this.title = title
+        this.author = author
+        this.pages = pages
+        this.read = read
+        this.id = crypto.randomUUID()
+        this.color =
+            color ||
+            bookColors[
+                Math.floor(
+                    Math.random() * bookColors.length
+                )
+                ]
     }
-
-    this.title = title
-    this.author = author
-    this.pages = pages
-    this.read = read
-    this.id = crypto.randomUUID()
-    this.color =
-        color ||
-        bookColors[
-            Math.floor(
-                Math.random() * bookColors.length
-            )
-            ]
+    toggleRead () {
+        console.log("toggle works", this.title)
+        this.read = !this.read
+    }
 }
 
 
-Book.prototype.toggleRead = function () {
-    this.read = !this.read
-}
+// Book.prototype.toggleRead = function () {
+//     this.read = !this.read
+// }
 
 
 function saveLibrary() {
@@ -136,6 +158,15 @@ addBookButton.addEventListener(
         dialog.showModal()
     }
 )
+
+resetLibraryButton.addEventListener("click",
+    () => {
+    if (confirm("Are you sure you want to reset the library to the initial state?"))
+    localStorage.removeItem("library")
+        library.length = 0
+        loadLibrary()
+        displayLibrary()
+    })
 
 
 cancelDialog.addEventListener(
@@ -361,6 +392,7 @@ function displayLibrary() {
                 document.createElement(
                     "button"
                 )
+            removeButton.type = "button"
 
             removeButton.classList.add(
                 "book-button",
@@ -406,6 +438,7 @@ function displayLibrary() {
                 document.createElement(
                     "button"
                 )
+            toggleReadButton.type = "button"
 
             toggleReadButton.classList.add(
                 "book-button",
@@ -470,10 +503,11 @@ function displayLibrary() {
             // СОБИРАЕМ КНИГУ
             // =================================
 
+            bookCover.append(bookActions)
+
             bookCard.append(
                 bookSpine,
-                bookCover,
-                bookActions
+                bookCover
             )
 
 

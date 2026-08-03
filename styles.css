@@ -213,7 +213,7 @@ h1 {
     width:
             220px;
 
-    min-height:
+   height:
             320px;
 
     perspective:
@@ -312,7 +312,6 @@ h1 {
 
 .book-cover {
     position: absolute;
-
     top:
             0;
 
@@ -516,8 +515,6 @@ h1 {
 
 
 .book-pages {
-    margin-top:
-            auto;
 
     text-align:
             center;
@@ -563,7 +560,9 @@ h1 {
 
 .book-actions {
     position: absolute;
-
+    pointer-events: auto;
+    margin-top:
+            auto;
     left:
             12px;
 
@@ -586,16 +585,17 @@ h1 {
             0 15px;
 
     z-index:
-            5;
+            10;
 
     opacity:
-            0;
+            1;
 
     transform:
             translateY(10px);
+            translateZ(100px);
 
     pointer-events:
-            none;
+            auto;
 
     transition:
             opacity
@@ -797,6 +797,95 @@ dialog {
             display
             0.25s
             allow-discrete;
+}
+
+#reset-library {
+    padding:
+            12px 20px;
+
+    border:
+            none;
+
+    border-radius:
+            8px;
+
+    background:
+            darkred;
+
+    color:
+            #111827;
+
+    font-size:
+            1rem;
+
+    font-weight:
+            600;
+
+    cursor:
+            pointer;
+
+    transition:
+            transform
+            0.2s,
+
+            box-shadow
+            0.2s;
+}
+
+#reset-library:hover {
+    animation: shake 0.08s infinite;
+
+    box-shadow:
+            0 8px 20px
+            rgba(0, 0, 0, 0.3);
+
+    background: mediumvioletred;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateY(-2px) translateX(0) rotate(0deg);
+    }
+
+    10% {
+        transform: translateY(-2px) translateX(-2px) rotate(-2deg);
+    }
+
+    20% {
+        transform: translateY(-2px) translateX(3px) rotate(2deg);
+    }
+
+    30% {
+        transform: translateY(-2px) translateX(-3px) rotate(-3deg);
+    }
+
+    40% {
+        transform: translateY(-2px) translateX(2px) rotate(3deg);
+    }
+
+    50% {
+        transform: translateY(-2px) translateX(-2px) rotate(-2deg);
+    }
+
+    60% {
+        transform: translateY(-2px) translateX(3px) rotate(2deg);
+    }
+
+    70% {
+        transform: translateY(-2px) translateX(-3px) rotate(-3deg);
+    }
+
+    80% {
+        transform: translateY(-2px) translateX(2px) rotate(3deg);
+    }
+
+    90% {
+        transform: translateY(-2px) translateX(-2px) rotate(-2deg);
+    }
+
+    100% {
+        transform: translateY(-2px) translateX(0) rotate(0deg);
+    }
 }
 
 
